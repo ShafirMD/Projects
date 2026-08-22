@@ -10,15 +10,15 @@
     <div class="container">
         <p>Enter your text here</p>
         <input type="text" placeholder="Text or URL Only" id="qrText">
-         <div id="imgBox">
+         <div id=" ">
             <img src="" id="qrImage">
 
          </div>
 
         <button onclick="generateQR()">Generate QR Code</button>
+ 
 
-
-    </div>
+    </div> 
 
     <script>
         let imgBox = document.getElementById("imgBox"); 
@@ -27,7 +27,13 @@
 
 
        function generateQR(){
-        qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + qrText.value;
+        if(qrText.value.length > 0){
+            qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + qrText.value;
+            imgBox.classList.add("show-img"); 
+        } else{
+            alert("Please Enter a Text")
+        }
+        
        }
     </script>
 </body>
